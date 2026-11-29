@@ -1,4 +1,7 @@
 ﻿<#
+.TITLE
+    RemoteAppUninstaller
+
 .SYNOPSIS
     Remote App Uninstaller GUI - Inventory and uninstall applications on local or remote Windows devices.
 
@@ -13,20 +16,40 @@
     - Supports local targets (This PC) and remote computers via ICMP/WinRM pre-checks.
     - Live output streams to the Message Center and logs are saved to %TEMP%\RemoteAppUninstaller-Logs\
 
+.TAGS
+    Uninstaller,Inventory,WinRM,GUI,WPF
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    Local uninstalls need elevation; remote targets require WinRM access and
+    appropriate rights.
+
+.AUTHOR
+    Mohammad Abdelkader Omar
+
+.VERSION
+    1.1
+
+.CHANGELOG
+    1.0 - Initial release.
+    1.1 - Reliability & remote-uninstall overhaul, UX polish, and documentation cleanup.
+
+.LASTUPDATE
+    2026-08-16
+
 .EXAMPLE
     .\RemoteAppUninstaller.ps1
     Launches the GUI for local or remote application management.
 
 .NOTES
-    Author      : Mohammad Abdelkader Omar
     Website     : https://momar.tech
     LinkedIn    : https://www.linkedin.com/in/mabdulkadr/
     Date        : 2026-08-16
-    Version     : 1.1
-    Changelog   :
-                    1.0 - Initial release.             
-                    1.1 - Reliability & remote-uninstall overhaul, UX polish, and documentation cleanup.
 #>
+
+#Requires -Version 5.1
 
 #region ========================= ASSEMBLIES & GLOBALS ======================
 Add-Type -AssemblyName System.Windows.Forms | Out-Null
